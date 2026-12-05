@@ -3,6 +3,15 @@
 Alle nennenswerten Änderungen an diesem Projekt werden hier dokumentiert.
 Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/); Versionierung nach [SemVer](https://semver.org/lang/de/).
 
+## [Unveröffentlicht]
+
+### Sicherheit
+- **Mail-Parser `postal-mime` 2.7.5 → 4.2.1** (einzige Änderung am ausgelieferten Worker): Sicherheits-Release für das Einlesen fremder Mails. Tief verschachtelte Nachrichten kosten nicht mehr Rechenzeit im Verhältnis Verschachtelungstiefe × Mailgröße, Absender-Domains werden nach RFC 5322 gelesen. Sichtbare Unterschiede: Hat eine Mail zwei Betreffzeilen, gilt jetzt die erste statt der letzten; am Ende eines Textteils fehlt ein überzähliger Zeilenumbruch.
+- **Alle 15 offenen Dependabot-Warnungen behoben** (undici, sharp, `@vitest/mocker`) sowie weitere `npm audit`-Funde (ws, zod, cross-spawn, minimatch). Betraf nur Entwicklungs- und Testwerkzeuge, nie den ausgelieferten Worker.
+
+### Geändert (Wartung)
+- Testwerkzeug `@cloudflare/vitest-pool-workers` (abgekündigt) ersetzt durch den Nachfolger `@cloudflare/vitest-plugin` 1.10.3; `vitest` + `@vitest/coverage-istanbul` 4.1.11 → 5.1.2; `wrangler` 4.124.0 → 4.171.0; `eslint` 10.9.1 → 10.16.0; `globals` 17.15.0; `axe-core` 4.14.1.
+
 ## [1.1.3] – 2026-07-29
 
 Reines Wartungs-Release: **am ausgelieferten Code wurde kein einziges Byte geändert** (`git diff v1.1.2..v1.1.3 -- src/ public/ migrations/` ist leer). Live auf malzimail.at seit 29.07.2026, Version `3ac1e230`.
