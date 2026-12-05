@@ -9,6 +9,7 @@ beforeEach(async () => {
   await env.DB.exec('DELETE FROM settings');
   await env.DB.exec('DELETE FROM trainers');
   await env.DB.exec('DELETE FROM addresses');
+  await env.DB.exec('DELETE FROM messages');
   // A workshop must exist so the full dashboard (incl. the Google modal) renders.
   await env.DB.prepare(
     'INSERT INTO trainers (token, name, secret_hash, secret_encrypted, daily_used_limit, daily_gen_limit, active_until, enabled, created_at, notes, google_enabled) ' +
