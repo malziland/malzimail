@@ -5,7 +5,7 @@
 // The test D1 schema is built by applying the REAL migrations/*.sql (read here at
 // config time, applied per test file in test/helpers/apply-migrations.js) — so the
 // test schema can never drift from production. No hand-written CREATE TABLE in tests.
-import { cloudflareTest, readD1Migrations } from '@cloudflare/vitest-pool-workers';
+import { cloudflareTest, readD1Migrations } from '@cloudflare/vitest-plugin';
 import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
