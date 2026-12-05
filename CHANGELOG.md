@@ -11,6 +11,10 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/); Ve
 
 ### Geändert (Wartung)
 - Testwerkzeug `@cloudflare/vitest-pool-workers` (abgekündigt) ersetzt durch den Nachfolger `@cloudflare/vitest-plugin` 1.10.3; `vitest` + `@vitest/coverage-istanbul` 4.1.11 → 5.1.2; `wrangler` 4.124.0 → 4.171.0; `eslint` 10.9.1 → 10.16.0; `globals` 17.15.0; `axe-core` 4.14.1.
+- Installation wieder warnungsfrei: `formdata-node` unter dem `cloudflare`-SDK von wrangler per `overrides` auf 6.x gehoben, damit entfällt die Meldung über das veraltete `node-domexception`. Kein Einfluss auf den ausgelieferten Worker (Bundle byte-gleich).
+
+### Behoben
+- Ein Test (`admin-google.test.js`) hing von der Ausführungsreihenfolge ab: Mails eines früheren Tests blieben liegen. Der Test räumt jetzt auch die Tabelle `messages` vorher leer.
 
 ## [1.1.3] – 2026-07-29
 

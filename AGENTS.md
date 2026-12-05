@@ -83,6 +83,12 @@ npm run db:migrate:remote # apply migrations on production
   party code and cannot be fixed, silence it narrowly and write down the
   condition for removing the workaround (see `NODE_OPTIONS` on the gitleaks
   step). Check in the operator's own shell, whose Node differs from CI's.
+- `overrides.cloudflare.formdata-node` in `package.json` silences the
+  `node-domexception` deprecation warning that wrangler's pinned `cloudflare`
+  SDK (5.2.0 → formdata-node 4) pulls in. Safe because wrangler loads the SDK
+  with `cloudflare/shims/web`, so formdata-node is never used, and the worker
+  bundle is unaffected. Remove the override once `npm ls formdata-node`
+  without it shows a version >= 6 (i.e. wrangler pins a newer SDK).
 
 ## Testing notes
 

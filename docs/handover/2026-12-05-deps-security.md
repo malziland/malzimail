@@ -90,3 +90,16 @@ Vergleichsanker `7f71ef3` → dieser Zweig. Geändert: Testwerkzeug-Paket,
 vitest-Hauptversion, wrangler, Mail-Parser-Hauptversion. Nicht neu zur
 Diskussion: Code-Scanning bleibt bewusst aus (VERIFICATION, Externe
 Kontrollen); jsdom bleibt auf 29.
+
+## Nachtrag 05.12.2026 abends
+
+- Der Zweig ist inzwischen auf `main` (`de0bab8`); CI-Run 47543812591 grün.
+  Der Satz „nicht gepusht“ oben gilt damit nicht mehr.
+- Offener Punkt 1 (Warnung `node-domexception`): behoben statt hingenommen,
+  per `overrides.cloudflare.formdata-node = ^6.0.3`. Nachweise in
+  VERIFICATION, Bedingung zum Entfernen in AGENTS.md.
+- Offener Punkt 2 (Reihenfolgeabhängigkeit): behoben, `DELETE FROM messages`
+  im `beforeEach` von `admin-google.test.js`. Vorher Seed 1796488611347 rot,
+  danach fünf Seeds 160/160 grün.
+- Offener Punkt 4 (Live-Wirkung postal-mime 4.2.1): weiterhin offen, braucht
+  Deploy dev → prod und Probemail durch den Betreiber.
