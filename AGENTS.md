@@ -10,7 +10,7 @@ commits are English (Conventional Commits).
 ```bash
 npm run setup             # one-time local setup assistant
 npm run lint              # ESLint (flat config)
-npm test                  # Vitest in real workerd runtime (vitest-pool-workers)
+npm test                  # Vitest in real workerd runtime (@cloudflare/vitest-plugin)
 npm run test:coverage     # tests + coverage gate (lines/statements/functions >=90, branches >=80)
 npm run test:a11y         # accessibility checks (axe-core, jsdom)
 npm run check             # lint + tests — must be green before any deploy
